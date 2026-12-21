@@ -1947,8 +1947,8 @@ script:
             # Build an email message
             body = args.get('body')
             body_html = args.get('htmlBody')
-            body_type = args.get('body_type') or 'text'
-            if body_type == 'HTML':
+            body_type = (args.get('body_type') or 'text').lower()
+            if body_type == 'html':
                 if not body_html:
                     body_html = body
                     body = None
